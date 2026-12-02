@@ -1,0 +1,8 @@
+node_modules/
+.env
+data/orders.json
+data/handoffs.json
+data/sessions.json
+data/products.live.json
+*.log
+.DS_Store

@@ -1,0 +1,34 @@
+# Render free tier deployment for the Fashion BD Shop chatbot.
+# In the Render dashboard: New -> Web Service -> connect this repo,
+# or use this file as a Blueprint (New -> Blueprint Instance).
+# Then set the environment variables below in the dashboard
+# (Render -> your service -> Environment). Never put real tokens here.
+services:
+  - type: web
+    name: fashion-bd-shop-chatbot
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VERIFY_TOKEN
+        sync: false
+      - key: APP_SECRET
+        sync: false
+      - key: PAGE_ACCESS_TOKEN
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WEBSITE_SYNC_ENABLED
+        value: "true"
+      - key: WEBSITE_SYNC_MINUTES
+        value: "60"
+      - key: WEBSITE_DATA_URL
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
